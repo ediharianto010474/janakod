@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borang Pengesahan</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 12px;
+        background: #25D366;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #1ebe5d;
+    }
+
+    .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Borang Penjanaan Kod Akses Sistem e-Hadir</h2>
+
+    <label>Nama</label>
+    <select id="nama">
+        <option value="">-- Pilih Nama --</option>
+        <option>AHMAD BIN JEMAIN</option>
+        <option>AZREEN BINTI KAMARUDIN</option>
+        <option>DAUD BIN AHMAD</option>
+        <option>EDI HARIANTO BIN SUYADI</option>
+        <option>HAJIBAH BINTI SALLEH</option>
+        <option>HAMSIAH BINTI RAPAEE</option>
+        <option>HASLINAWATI BINTI NAWAWI</option>
+        <option>HASMAH BINTI BAHARUN</option>
+        <option>HUSNIWATI BINTI HUSSAIN</option>
+        <option>IZZATI BAHIYAH BINTI SALIM</option>
+        <option>KHAIRUL NISA BINTI MOHAMMAD BASERI</option>
+        <option>KHAIRUL NIZAM BIN RAJALI</option>
+        <option>MASZURA BINTI HASIM</option>
+        <option>MIMUT KHAIRIYAH BINTI KONGLI</option>
+        <option>MOHAMAD AIMAN SAFWAN BIN IMRAN</option>
+        <option>MOHAMAD NORIZAN B IN MOHAMMAD</option>
+        <option>MOHAMMAD HAFIZ BIN SHAMSUDIN</option>
+        <option>MOHAMMAD NAJRI BIN HAN</option>
+        <option>MUHAMMAD KHUSAIRI BIN SENAN</option>
+        <option>NORYAH BINTI BOL ALI</option>
+        <option>NUR A'LIAH ADRIANA BINTI ABDUL RAHMAN</option>
+        <option>NUR SYAMELAHANI BINTI MOHD SALLEH MUNIR</option>
+        <option>NURUL SYUHADA BINTI ABDUL MUTALIF</option>
+        <option>SIMBA ANAK JELUM</option>
+        <option>SITI AISHAH BINTI MUHALADDIN</option>
+        <option>SITI ZULAIKHA BINTI TEMRIN</option>
+        <option>SUHAILA BINTI ABDUL HALIP</option>
+        <option>TEH LAILI BINTI MOHAMAD DAUD</option>
+        <option>YASMIN HUZAIMAH BINTI ALADDIN</option>
+        <option>ZUBAIR BIN KASSIM @ MUSADDAT</option>
+    </select>
+
+    <label>6 Digit Terakhir No. KP</label>
+    <input type="text" id="kp" maxlength="6" placeholder="Contoh: 135678" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+    <div id="error" class="error"></div>
+
+    <button onclick="hantarWhatsApp()">Hantar ke WhatsApp</button>
+</div>
+
+<script>
+function hantarWhatsApp() {
+    let nama = document.getElementById("nama").value;
+    let kp = document.getElementById("kp").value;
+    let error = document.getElementById("error");
+
+    error.innerText = "";
+
+    if (nama === "") {
+        error.innerText = "Sila pilih nama.";
+        return;
+    }
+
+    if (kp.length !== 6) {
+        error.innerText = "Sila masukkan tepat 6 digit nombor KP.";
+        return;
+    }
+
+    let mesej = `PENGESAHAN MAKLUMAT
+
+Saya mengesahkan bahawa maklumat berikut adalah benar.
+
+Nama:
+${nama}
+
+6 Digit Terakhir No. KP:
+${kp}`;
+
+    let url = "https://wa.me/60106607787?text=" + encodeURIComponent(mesej);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
